@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dryman</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="app">
@@ -48,6 +48,22 @@
         <h2 id="planner-heading">Weekday Wash Planner</h2>
         <span class="badge badge-muted">Non-weekend</span>
       </div>
+      <div class="field planner-field">
+        <label for="wash-slot-select">Pick a quiet weekday wash slot</label>
+        <select id="wash-slot-select">
+          <option value="">Select a quiet weekday</option>
+          <option value="Monday morning">Monday morning</option>
+          <option value="Monday evening">Monday evening</option>
+          <option value="Tuesday morning">Tuesday morning</option>
+          <option value="Tuesday evening">Tuesday evening</option>
+          <option value="Wednesday morning">Wednesday morning</option>
+          <option value="Wednesday evening">Wednesday evening</option>
+          <option value="Thursday morning">Thursday morning</option>
+          <option value="Thursday evening">Thursday evening</option>
+          <option value="Friday morning">Friday morning</option>
+          <option value="Friday evening">Friday evening</option>
+        </select>
+      </div>
       <p class="detail-line">
         Planned wash slot: <strong id="wash-slot">None selected</strong>
       </p>
@@ -61,9 +77,9 @@
       <p id="drying-status" class="detail-line">No active drying batch</p>
     </section>
 
-    <footer id="version">Part 2</footer>
+    <footer id="version">Part 3</footer>
   </main>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

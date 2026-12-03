@@ -125,6 +125,10 @@
     }
 
     slotEl.textContent = state.washSlot ? state.washSlot : 'None selected';
+    var slotSelect = document.getElementById('wash-slot-select');
+    if (slotSelect) {
+      slotSelect.value = state.washSlot || '';
+    }
 
     if (state.dryingBatch) {
       dryingEl.textContent = state.dryingBatch.hours + ' hours on terrace (' + state.dryingBatch.label + ')';
@@ -140,6 +144,7 @@
   var form = document.getElementById('add-clothes-form');
   var nameInput = document.getElementById('item-name');
   var countInput = document.getElementById('item-count');
+  var slotSelect = document.getElementById('wash-slot-select');
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -150,6 +155,12 @@
     addDirtyClothes(state, nameInput.value, countVal);
     nameInput.value = '';
     countInput.value = '1';
+    render(state);
+  });
+
+  slotSelect.addEventListener('change', function () {
+    state.washSlot = slotSelect.value;
+    saveState(state);
     render(state);
   });
 })();
