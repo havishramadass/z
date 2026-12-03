@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dryman</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main class="app">
@@ -72,14 +72,18 @@
     <section class="card" aria-labelledby="drying-heading">
       <div class="card-head">
         <h2 id="drying-heading">Terrace Drying Tracker</h2>
-        <span class="badge badge-muted">Hours</span>
+        <span id="drying-badge" class="badge badge-muted">Hours</span>
       </div>
       <p id="drying-status" class="detail-line">No active drying batch</p>
+      <div class="drying-actions">
+        <button id="start-drying-btn" type="button" class="btn-primary">Start Drying</button>
+        <button id="collect-drying-btn" type="button" class="btn-secondary" hidden>Mark Collected</button>
+      </div>
     </section>
 
-    <footer id="version">Part 3</footer>
+    <footer id="version">Part 4</footer>
   </main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

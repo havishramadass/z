@@ -181,6 +181,27 @@ body {
   background: #0a4643;
 }
 
+.btn-secondary {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #0e5a56;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0e5a56;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #eef6f5;
+}
+
+.drying-actions {
+  margin-top: 12px;
+}
+
 .item-list {
   list-style: none;
   margin: 0;

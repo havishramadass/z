@@ -12,7 +12,7 @@
     washSlot: 'Wednesday evening',
     dryingBatch: {
       label: 'Overnight terrace batch',
-      hours: 14
+      startedAt: Date.now() - 14 * 3600 * 1000
     }
   };
 
@@ -81,6 +81,13 @@
     saveState(state);
   }
 
+  function getBatchHours(batch) {
+    if (typeof batch.startedAt === 'number') {
+      return Math.max(0, Math.floor((Date.now() - batch.startedAt) / 3600000));
+    }
+    return typeof batch.hours === 'number' ? batch.hours : 0;
+  }
+
   function render(state) {
     var countEl = document.getElementById('dirty-count');
     var listEl = document.getElementById('dirty-list');
@@ -130,10 +137,23 @@
       slotSelect.value = state.washSlot || '';
     }
 
+    var dryingBadgeEl = document.getElementById('drying-badge');
+    var startDryingBtn = document.getElementById('start-drying-btn');
+    var collectDryingBtn = document.getElementById('collect-drying-btn');
+
     if (state.dryingBatch) {
-      dryingEl.textContent = state.dryingBatch.hours + ' hours on terrace (' + state.dryingBatch.label + ')';
+      var elapsedHours = getBatchHours(state.dryingBatch);
+      dryingEl.textContent = elapsedHours + ' hours on terrace (' + state.dryingBatch.label + ')';
+      dryingBadgeEl.textContent = 'Active';
+      dryingBadgeEl.className = 'badge';
+      startDryingBtn.hidden = true;
+      collectDryingBtn.hidden = false;
     } else {
       dryingEl.textContent = 'No active drying batch';
+      dryingBadgeEl.textContent = 'Hours';
+      dryingBadgeEl.className = 'badge badge-muted';
+      startDryingBtn.hidden = false;
+      collectDryingBtn.hidden = true;
     }
   }
 
@@ -145,6 +165,8 @@
   var nameInput = document.getElementById('item-name');
   var countInput = document.getElementById('item-count');
   var slotSelect = document.getElementById('wash-slot-select');
+  var startDryingBtn = document.getElementById('start-drying-btn');
+  var collectDryingBtn = document.getElementById('collect-drying-btn');
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -163,4 +185,27 @@
     saveState(state);
     render(state);
   });
+
+  startDryingBtn.addEventListener('click', function () {
+    state.dryingBatch = {
+      label: 'Terrace batch',
+      startedAt: Date.now()
+    };
+    saveState(state);
+    render(state);
+  });
+
+  collectDryingBtn.addEventListener('click', function () {
+    state.dryingBatch = null;
+    state.dirtyCount = 0;
+    state.items = [];
+    saveState(state);
+    render(state);
+  });
+
+  setInterval(function () {
+    if (state.dryingBatch) {
+      render(state);
+    }
+  }, 60000);
 })();
