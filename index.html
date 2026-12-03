@@ -3,27 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f6f4ef; color: #1d1d1b; text-align: center; padding: 24px; box-sizing: border-box; }
-    h1 { font-size: 2rem; margin: 0 0 12px; }
-    p { margin: 4px 0; color: #55524a; }
-    footer { position: fixed; bottom: 12px; font-size: 0.85rem; color: #8a867c; }
-  </style>
+  <title>dryman</title>
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-  <h1 id="title">Coming soon</h1>
-  <p>This app is being built spec-first.</p>
-  <p>Read the plan in SPEC.md on GitHub.</p>
-  <footer id="version">Not started</footer>
-  <script>
-    // Shows the repo name from the web address, so nobody needs to edit this file.
-    var name = (location.pathname.split('/').filter(Boolean)[0] || '').replace(/[-_]+/g, ' ');
-    if (name) {
-      document.getElementById('title').textContent = 'Coming soon: ' + name;
-      document.title = 'Coming soon: ' + name;
-    }
-  </script>
+  <main class="app">
+    <header class="app-header">
+      <h1>dryman</h1>
+      <p class="subtitle">Personal laundry tracker for Dinakar</p>
+    </header>
+
+    <section class="card" aria-labelledby="counter-heading">
+      <div class="card-head">
+        <h2 id="counter-heading">Dirty Clothes Pile</h2>
+        <span id="pile-badge" class="badge">Under limit</span>
+      </div>
+      <div class="metric-row">
+        <span id="dirty-count" class="metric-value">0</span>
+        <span class="metric-label">items in pile (warning at 7)</span>
+      </div>
+      <ul id="dirty-list" class="item-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="planner-heading">
+      <div class="card-head">
+        <h2 id="planner-heading">Weekday Wash Planner</h2>
+        <span class="badge badge-muted">Non-weekend</span>
+      </div>
+      <p class="detail-line">
+        Planned wash slot: <strong id="wash-slot">None selected</strong>
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="drying-heading">
+      <div class="card-head">
+        <h2 id="drying-heading">Terrace Drying Tracker</h2>
+        <span class="badge badge-muted">Hours</span>
+      </div>
+      <p id="drying-status" class="detail-line">No active drying batch</p>
+    </section>
+
+    <footer id="version">Part 1</footer>
+  </main>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
