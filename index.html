@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dryman</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main class="app">
@@ -18,10 +18,28 @@
         <h2 id="counter-heading">Dirty Clothes Pile</h2>
         <span id="pile-badge" class="badge">Under limit</span>
       </div>
+
       <div class="metric-row">
         <span id="dirty-count" class="metric-value">0</span>
         <span class="metric-label">items in pile (warning at 7)</span>
       </div>
+
+      <div id="pile-warning" class="warning-box" role="alert" hidden></div>
+
+      <form id="add-clothes-form" class="stack-form" novalidate>
+        <div class="field-row">
+          <div class="field field-grow">
+            <label for="item-name">Clothes item (optional)</label>
+            <input id="item-name" type="text" placeholder="Shirt, jeans, or socks">
+          </div>
+          <div class="field field-count">
+            <label for="item-count">Count</label>
+            <input id="item-count" type="text" inputmode="numeric" value="1">
+          </div>
+        </div>
+        <button id="add-btn" type="submit" class="btn-primary">Add</button>
+      </form>
+
       <ul id="dirty-list" class="item-list"></ul>
     </section>
 
@@ -43,9 +61,9 @@
       <p id="drying-status" class="detail-line">No active drying batch</p>
     </section>
 
-    <footer id="version">Part 1</footer>
+    <footer id="version">Part 2</footer>
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

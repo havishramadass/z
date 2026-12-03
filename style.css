@@ -68,6 +68,11 @@ body {
   color: #0e5a56;
 }
 
+.badge-warn {
+  background: #fde8d7;
+  color: #9a3f00;
+}
+
 .badge-muted {
   background: #eef1f0;
   color: #4f5e5c;
@@ -91,6 +96,83 @@ body {
 .metric-label {
   font-size: 0.92rem;
   color: #4f5e5c;
+}
+
+.warning-box {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e09f3e;
+  background: #fff4e5;
+  color: #7a3e00;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-count {
+  width: 84px;
+}
+
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #364544;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #c5d1cf;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #16201f;
+  background: #ffffff;
+}
+
+.field input:focus {
+  outline: 2px solid #0e5a56;
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #0e5a56;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #0a4643;
 }
 
 .item-list {

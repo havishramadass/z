@@ -1,5 +1,6 @@
 (function () {
   var STORAGE_KEY = 'dryman';
+  var WARNING_THRESHOLD = 7;
 
   var SAMPLE_DATA = {
     dirtyCount: 5,
@@ -32,24 +33,52 @@
     return false;
   }
 
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
   function loadState(wasReset) {
     if (wasReset) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(EMPTY_DATA));
-      return JSON.parse(JSON.stringify(EMPTY_DATA));
+      var empty = JSON.parse(JSON.stringify(EMPTY_DATA));
+      saveState(empty);
+      return empty;
     }
 
     var raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_DATA));
-      return JSON.parse(JSON.stringify(SAMPLE_DATA));
+      var sample = JSON.parse(JSON.stringify(SAMPLE_DATA));
+      saveState(sample);
+      return sample;
     }
 
     try {
       return JSON.parse(raw);
     } catch (e) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_DATA));
-      return JSON.parse(JSON.stringify(SAMPLE_DATA));
+      var fallback = JSON.parse(JSON.stringify(SAMPLE_DATA));
+      saveState(fallback);
+      return fallback;
     }
+  }
+
+  function addDirtyClothes(state, itemName, countToAdd) {
+    var label = itemName.trim() || 'Clothes item';
+    state.dirtyCount += countToAdd;
+
+    var existing = null;
+    for (var i = 0; i < state.items.length; i += 1) {
+      if (state.items[i].name.toLowerCase() === label.toLowerCase()) {
+        existing = state.items[i];
+        break;
+      }
+    }
+
+    if (existing) {
+      existing.count += countToAdd;
+    } else {
+      state.items.push({ name: label, count: countToAdd });
+    }
+
+    saveState(state);
   }
 
   function render(state) {
@@ -58,13 +87,23 @@
     var slotEl = document.getElementById('wash-slot');
     var dryingEl = document.getElementById('drying-status');
     var badgeEl = document.getElementById('pile-badge');
+    var warningEl = document.getElementById('pile-warning');
 
     countEl.textContent = String(state.dirtyCount);
 
-    if (state.dirtyCount >= 7) {
+    if (state.dirtyCount >= WARNING_THRESHOLD) {
       badgeEl.textContent = 'Pile warning (7+)';
+      badgeEl.className = 'badge badge-warn';
+      warningEl.hidden = false;
+      warningEl.textContent =
+        'Pile warning: ' +
+        state.dirtyCount +
+        ' items is getting too big for one drying spot. Wash on a quiet weekday instead of waiting for the weekend rush.';
     } else {
       badgeEl.textContent = 'Under limit';
+      badgeEl.className = 'badge';
+      warningEl.hidden = true;
+      warningEl.textContent = '';
     }
 
     listEl.innerHTML = '';
@@ -97,4 +136,20 @@
   var wasReset = handleResetHook();
   var state = loadState(wasReset);
   render(state);
+
+  var form = document.getElementById('add-clothes-form');
+  var nameInput = document.getElementById('item-name');
+  var countInput = document.getElementById('item-count');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var countVal = Number(countInput.value.trim());
+    if (!Number.isInteger(countVal) || countVal <= 0) {
+      return;
+    }
+    addDirtyClothes(state, nameInput.value, countVal);
+    nameInput.value = '';
+    countInput.value = '1';
+    render(state);
+  });
 })();
